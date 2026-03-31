@@ -316,7 +316,9 @@ def run(video_path: str, force_roi: bool, no_display: bool):
 
         if not no_display:
             cv2.imshow("Table Monitor — press Q to quit", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
+            key = cv2.waitKey(1) & 0xFF
+            # ловим Q (строчную и заглавную) и ESC
+            if key in (ord("q"), ord("Q"), 27):
                 print("[INFO] User quit early.")
                 break
 
